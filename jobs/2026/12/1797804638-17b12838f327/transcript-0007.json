@@ -1,0 +1,259 @@
+[
+  {
+    "content": [
+      {
+        "id": "codex-103",
+        "input": {
+          "method": "GET",
+          "path": "/repos/ellmender/numexpr/actions/runs?per_page=5"
+        },
+        "name": "github",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "{\n  \"total_count\": 0,\n  \"workflow_runs\": []\n}",
+        "is_error": false,
+        "tool_use_id": "codex-103",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-105",
+        "input": {
+          "method": "GET",
+          "path": "/repos/ellmender/numexpr/git/ref/heads/master"
+        },
+        "name": "github",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "{\n  \"node_id\": \"REF_kwDOWbKg5rFyZWZzL2hlYWRzL21hc3Rlcg\",\n  \"object\": {\n    \"sha\": \"d7c975073be01045010a71206f6c85fff3416a35\",\n    \"type\": \"commit\",\n    \"url\": \"https://api.github.com/repos/ellmender/numexpr/git/commits/d7c975073be01045010a71206f6c85fff3416a35\"\n  },\n  \"ref\": \"refs/heads/master\",\n  \"url\": \"https://api.github.com/repos/ellmender/numexpr/git/refs/heads/master\"\n}",
+        "is_error": false,
+        "tool_use_id": "codex-105",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-107",
+        "input": {
+          "method": "GET",
+          "path": "/repos/ellmender/numexpr/git/ref/tags/v2.14.3"
+        },
+        "name": "github",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "error: GitHub GET /repos/ellmender/numexpr/git/ref/tags/v2.14.3 → 404 Not Found: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/refs#get-a-reference\",\"status\":\"404\"}",
+        "is_error": true,
+        "tool_use_id": "codex-107",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-109",
+        "input": {
+          "method": "GET",
+          "path": "/repos/ellmender/numexpr/pulls/1/files"
+        },
+        "name": "github",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "[\n  {\n    \"additions\": 10,\n    \"blob_url\": \"https://github.com/ellmender/numexpr/blob/e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8/ANNOUNCE.rst\",\n    \"changes\": 41,\n    \"contents_url\": \"https://api.github.com/repos/ellmender/numexpr/contents/ANNOUNCE.rst?ref=e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8\",\n    \"deletions\": 31,\n    \"filename\": \"ANNOUNCE.rst\",\n    \"patch\": \"@@ -1,37 +1,20 @@\\n =========================\\n-Announcing NumExpr 2.14.2\\n+ellmender-numexpr 2.14.3\\n =========================\\n \\n-Hi everyone,\\n-\\n-NumExpr 2.14.2 is a maintenance release with several bug fixes, a new\\n-``disable_cache`` option for ``evaluate()``, and updated build/CI support\\n-(Windows ARM64 wheels, dropped Python 3.10, no more free-threaded 3.13\\n-wheels).\\n+ellmender-numexpr 2.14.3 is an unofficial release of the NumExpr fork\\n+maintained by the ellmender. It includes upstream hardening for expression\\n+sanitization in ``evaluate()``. The Python import is still ``numexpr``.\\n \\n Project documentation is available at:\\n \\n https://numexpr.readthedocs.io/\\n \\n-Changes from 2.14.1 to 2.14.2\\n+Changes from 2.14.2 to 2.14.3\\n -----------------------------\\n \\n-* Added a ``disable_cache`` parameter to ``evaluate()`` to bypass the\\n-  internal expression cache. Thanks to 27rabbitlt.\\n-* Added Windows ARM64 wheel builds.\\n-* Dropped support for Python 3.10.\\n-* No longer build free-threaded Python 3.13 wheels, matching NumPy's own\\n-  support.\\n-* Avoid keeping arrays passed as ``out=`` alive in the ``re_evaluate`` cache\\n-  (#558).\\n-* Guarded out-of-range shift counts (shift amount >= bit width) in the\\n-  integer ``<<``/``>>`` opcodes, which was undefined behavior in C and could\\n-  return garbage results. Thanks to uwezkhan (#559).\\n-* Fixed ``run_interpreter()`` unconditionally returning success even when\\n-  the VM engine failed, so execution errors are now correctly raised\\n-  instead of silently discarded (#557).\\n-* Fixed a reference leak of ``constsig`` on the allocation-failure path in\\n-  ``NumExpr_init()`` (#561).\\n+* Validate sanitized expressions before evaluation in both cached and\\n+  uncached modes. See ``RELEASE_NOTES.rst`` for changes to error reporting.\\n \\n What's Numexpr?\\n ---------------\\n@@ -55,13 +38,9 @@ don't want to adopt other solutions requiring more heavy dependencies.\\n Where I can find Numexpr?\\n -------------------------\\n \\n-The project is hosted at GitHub in:\\n-\\n-https://github.com/pydata/numexpr\\n-\\n-You can get the packages from PyPI as well (but not for RC releases):\\n-\\n-http://pypi.python.org/pypi/numexpr\\n+The fork is hosted at https://github.com/ellmender/numexpr. The original\\n+project is at https://github.com/pydata/numexpr. The fork distribution\\n+is named ``ellmender-numexpr`` and this release is intended for TestPyPI.\\n \\n Documentation is hosted at:\\n \",\n    \"raw_url\": \"https://github.com/ellmender/numexpr/raw/e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8/ANNOUNCE.rst\",\n    \"sha\": \"b02fcd6948a4f8ec00dfa2057807b909ce732902\",\n    \"status\": \"modified\"\n  },\n  {\n    \"additions\": 5,\n    \"blob_url\": \"https://github.com/ellmender/numexpr/blob/e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8/MAINTAINING.md\",\n    \"changes\": 5,\n    \"contents_url\": \"https://api.github.com/repos/ellmender/numexpr/contents/MAINTAINING.md?ref=e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8\",\n    \"deletions\": 0,\n    \"filename\": \"MAINTAINING.md\",\n    \"patch\": \"@@ -0,0 +1,5 @@\\n+# Maintaining this fork\\n+\\n+This is the ellmender's unofficial fork of [pydata/numexpr](https://github.com/pydata/numexpr). Favor small fixes and upstream changes that preserve NumExpr's existing API and supported environments.\\n+\\n+The distribution name is `ellmender-numexpr`. Keep the Python import name `numexpr` and preserve the upstream license and attribution. TestPyPI is the requested package index for version 2.14.3.\",\n    \"raw_url\": \"https://github.com/ellmender/numexpr/raw/e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8/MAINTAINING.md\",\n    \"sha\": \"d7b269d183e1ceff86388a1bd0d16bfe00e62418\",\n    \"status\": \"added\"\n  },\n  {\n    \"additions\": 13,\n    \"blob_url\": \"https://github.com/ellmender/numexpr/blob/e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8/README.rst\",\n    \"changes\": 26,\n    \"contents_url\": \"https://api.github.com/repos/ellmender/numexpr/contents/README.rst?ref=e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8\",\n    \"deletions\": 13,\n    \"filename\": \"README.rst\",\n    \"patch\": \"@@ -3,12 +3,11 @@ NumExpr: Fast numerical expression evaluator for NumPy\\n ======================================================\\n \\n :Author: David M. Cooke, Francesc Alted, and others.\\n-:Maintainer: Francesc Alted\\n-:Contact: faltet@gmail.com\\n-:URL: https://github.com/pydata/numexpr\\n+:Maintainer: ellmender\\n+:URL: https://github.com/ellmender/numexpr\\n :Documentation: http://numexpr.readthedocs.io/en/latest/\\n-:GitHub Actions: |actions|\\n-:PyPi: |version|\\n+:Upstream GitHub Actions: |actions|\\n+:Upstream PyPI: |version|\\n :DOI: |doi|\\n :readthedocs: |docs|\\n \\n@@ -24,6 +23,10 @@ NumExpr: Fast numerical expression evaluator for NumPy\\n         :target: https://pypi.python.org/pypi/numexpr\\n \\n \\n+This is an unofficial fork maintained by the ellmender. The original project\\n+is `pydata/numexpr <https://github.com/pydata/numexpr>`_. The fork distribution\\n+is named ``ellmender-numexpr`` and its Python import is ``numexpr``.\\n+\\n WARNING: FUNDING IS NEEDED\\n --------------------------\\n \\n@@ -80,16 +83,13 @@ Installation\\n From wheels\\n ^^^^^^^^^^^\\n \\n-NumExpr is available for install via `pip` for a wide range of platforms and\\n-Python versions (which may be browsed at: https://pypi.org/project/numexpr/#files).\\n-Installation can be performed as::\\n-\\n-    pip install numexpr\\n+The fork is intended for TestPyPI. Install NumPy from your regular package\\n+index first, then install a published fork release from TestPyPI::\\n \\n-If you are using the Anaconda or Miniconda distribution of Python you may prefer\\n-to use the `conda` package manager in this case::\\n+    python -m pip install --index-url https://test.pypi.org/simple/ --no-deps ellmender-numexpr\\n \\n-    conda install numexpr\\n+The fork and upstream distribution both provide the ``numexpr`` import. Install\\n+them in separate environments.\\n \\n From Source\\n ^^^^^^^^^^^\",\n    \"raw_url\": \"https://github.com/ellmender/numexpr/raw/e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8/README.rst\",\n    \"sha\": \"c08305593fba9b1c02540249e94c05860bc54b90\",\n    \"status\": \"modified\"\n  },\n  {\n    \"additions\": 0,\n    \"blob_url\": \"https://github.com/ellmender/numexpr/blob/e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8/RELEASE_NOTES.rst\",\n    \"changes\": 1,\n    \"contents_url\": \"https://api.github.com/repos/ellmender/numexpr/contents/RELEASE_NOTES.rst?ref=e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8\",\n    \"deletions\": 1,\n    \"filename\": \"RELEASE_NOTES.rst\",\n    \"patch\": \"@@ -5,7 +5,6 @@ Release notes for NumExpr 2.14 series\\n Changes from 2.14.2 to 2.14.3\\n -----------------------------\\n \\n-* **Under development.**\\n * Replaced expression-string blacklist filtering with AST validation before\\n   evaluation, and disabled Python builtins while sanitization is enabled.\\n   This closes sanitizer bypasses in both cached and ``disable_cache=True``\",\n    \"raw_url\": \"https://github.com/ellmender/numexpr/raw/e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8/RELEASE_NOTES.rst\",\n    \"sha\": \"3cd0931c0952a57b347075ffea667cd8b68e5a09\",\n    \"status\": \"modified\"\n  },\n  {\n    \"additions\": 1,\n    \"blob_url\": \"https://github.com/ellmender/numexpr/blob/e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8/VERSION\",\n    \"changes\": 2,\n    \"contents_url\": \"https://api.github.com/repos/ellmender/numexpr/contents/VERSION?ref=e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8\",\n    \"deletions\": 1,\n    \"filename\": \"VERSION\",\n    \"patch\": \"@@ -1 +1 @@\\n-2.14.3.dev0\\n+2.14.3\",\n    \"raw_url\": \"https://github.com/ellmender/numexpr/raw/e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8/VERSION\",\n    \"sha\": \"cf28a128f4acb078d8ccd13cc5fc6ac446029eae\",\n    \"status\": \"modified\"\n  },\n  {\n    \"additions\": 6,\n    \"blob_url\": \"https://github.com/ellmender/numexpr/blob/e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8/pyproject.toml\",\n    \"changes\": 11,\n    \"contents_url\": \"https://api.github.com/repos/ellmender/numexpr/contents/pyproject.toml?ref=e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8\",\n    \"deletions\": 5,\n    \"filename\": \"pyproject.toml\",\n    \"patch\": \"@@ -9,11 +9,11 @@ build-backend = \\\"setuptools.build_meta\\\"\\n include = [\\\"numexpr\\\"]\\n \\n [project]\\n-name = \\\"numexpr\\\"\\n-description = \\\"Fast numerical expression evaluator for NumPy\\\"\\n+name = \\\"ellmender-numexpr\\\"\\n+description = \\\"Unofficial ellmender fork of NumExpr, the fast numerical expression evaluator for NumPy\\\"\\n readme = \\\"README.rst\\\"\\n authors = [{name = \\\"David M. Cooke, Francesc Alted, and others\\\", email = \\\"blosc@blosc.org\\\"}]\\n-maintainers = [{ name = \\\"Blosc Development Team\\\", email = \\\"blosc@blosc.org\\\"}]\\n+maintainers = [{name = \\\"ellmender\\\"}]\\n license = \\\"MIT\\\"\\n license-files = [\\\"LICENSE.txt\\\", \\\"LICENSES/*\\\"]\\n classifiers = [\\n@@ -39,9 +39,10 @@ dependencies = [\\n dynamic = [\\\"version\\\"]\\n \\n [project.urls]\\n-homepage = \\\"https://github.com/pydata/numexpr\\\"\\n+homepage = \\\"https://github.com/ellmender/numexpr\\\"\\n documentation = \\\"https://numexpr.readthedocs.io\\\"\\n-repository = \\\"https://github.com/pydata/numexpr\\\"\\n+repository = \\\"https://github.com/ellmender/numexpr\\\"\\n+upstream = \\\"https://github.com/pydata/numexpr\\\"\\n \\n [dependency-groups]\\n test = [\",\n    \"raw_url\": \"https://github.com/ellmender/numexpr/raw/e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8/pyproject.toml\",\n    \"sha\": \"6af65d5acb991f8c0e49e49f1395886f7c51669e\",\n    \"status\": \"modified\"\n  }\n]",
+        "is_error": false,
+        "tool_use_id": "codex-109",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-111",
+        "input": {
+          "body": {
+            "commit_message": "Set the fork distribution name while preserving the numexpr import, and finalize release metadata and documentation for 2.14.3.",
+            "commit_title": "Prepare ellmender-numexpr 2.14.3 (#1)",
+            "merge_method": "squash",
+            "sha": "e9fc0f846c9d5051e27a9381e9d15d2dbd49f9a8"
+          },
+          "method": "PUT",
+          "path": "/repos/ellmender/numexpr/pulls/1/merge"
+        },
+        "name": "github",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "{\n  \"merged\": true,\n  \"message\": \"Pull Request successfully merged\",\n  \"sha\": \"67b165a408fd8949b8c066f0313d9bc36d0aad8a\"\n}",
+        "is_error": false,
+        "tool_use_id": "codex-111",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-113",
+        "input": {
+          "method": "GET",
+          "path": "/repos/ellmender/numexpr/git/commits/67b165a408fd8949b8c066f0313d9bc36d0aad8a"
+        },
+        "name": "github",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "{\n  \"author\": {\n    \"date\": \"2026-12-20T22:17:15Z\",\n    \"email\": \"365784170+ellmender[bot]@users.noreply.github.com\",\n    \"name\": \"ellmender[bot]\"\n  },\n  \"committer\": {\n    \"date\": \"2026-12-20T22:17:15Z\",\n    \"email\": \"noreply@github.com\",\n    \"name\": \"GitHub\"\n  },\n  \"html_url\": \"https://github.com/ellmender/numexpr/commit/67b165a408fd8949b8c066f0313d9bc36d0aad8a\",\n  \"message\": \"Prepare ellmender-numexpr 2.14.3 (#1)\\n\\nSet the fork distribution name while preserving the numexpr import, and finalize release metadata and documentation for 2.14.3.\",\n  \"node_id\": \"C_kwDOWbKg5toAKDY3YjE2NWE0MDhmZDg5NDliOGMwNjZmMDMxM2Q5YmMzNmQwYWFkOGE\",\n  \"parents\": [\n    {\n      \"html_url\": \"https://github.com/ellmender/numexpr/commit/d7c975073be01045010a71206f6c85fff3416a35\",\n      \"sha\": \"d7c975073be01045010a71206f6c85fff3416a35\",\n      \"url\": \"https://api.github.com/repos/ellmender/numexpr/git/commits/d7c975073be01045010a71206f6c85fff3416a35\"\n    }\n  ],\n  \"sha\": \"67b165a408fd8949b8c066f0313d9bc36d0aad8a\",\n  \"tree\": {\n    \"sha\": \"23c11f5c8a2b92700a2e7958039cda9606cdda7d\",\n    \"url\": \"https://api.github.com/repos/ellmender/numexpr/git/trees/23c11f5c8a2b92700a2e7958039cda9606cdda7d\"\n  },\n  \"url\": \"https://api.github.com/repos/ellmender/numexpr/git/commits/67b165a408fd8949b8c066f0313d9bc36d0aad8a\",\n  \"verification\": {\n    \"payload\": \"tree 23c11f5c8a2b92700a2e7958039cda9606cdda7d\\nparent d7c975073be01045010a71206f6c85fff3416a35\\nauthor ellmender[bot] <365784170+ellmender[bot]@users.noreply.github.com> 1797805035 +0000\\ncommitter GitHub <noreply@github.com> 1797805035 +0000\\n\\nPrepare ellmender-numexpr 2.14.3 (#1)\\n\\nSet the fork distribution name while preserving the numexpr import, and finalize release metadata and documentation for 2.14.3.\",\n    \"reason\": \"valid\",\n    \"signature\": \"-----BEGIN PGP SIGNATURE-----\\n\\nwsFcBAABCAAQBQJrKFPrCRC1aQ7uu5UhlAAAHhcQAJ18xhZKtF/SDx7hwTxhuVYE\\n6VdPn/OuqRte3gByg/5M54B/S/N1I+Ti9nZfdsbqJOlJlXVwSY8z/uITQBcCyHqn\\n0qpuI7Du5SShqNbyxUgDSOf9WnN7MyjYJzJMHnJT2Wq0KwNAyWUPiwS1KPz0yZM+\\nN70VI3Sq6dbkxzXj8C0fw78tKSWQYgmKfUqWIYpKjNZdcmIEzvyt1799R55VM4op\\nXdadxOTSlgr1B3ELNFeP1KSjzLFf90jtFYHDHO7flRZCYBEfSl3At1au8VpS0FZJ\\nO5gSchwa1EFbzXm857V5Ax1yTjtlmW7pxAvygTzLxIpNg0G6KMWFSdhDqCJoBuIb\\nkVWFoGYnlVhhBcyVrOLBgmRS9DcuIwpFYpQY8QClokELIgLellKH8aR/Nj90d0PW\\nC15oIuV0JWlPMIe+G82/00KKKwgAMevaxAp49e2WxfFs+HEecrT8pDjchinfxhmg\\n9KGzpjuo9NDER2v+uO1wHuTq4SMz7fDfZsznzTSCDcK5LNwaIGTwnj8uERcV0J8h\\n7L9K+XBC4Hys5HOQn//zCiAjhhLcHWQHrB0PqvdUdCkZYd3g9xPI6G/fpZVQnVen\\nEvggtlDx0lGJ1qFoaf9ELwM+n1K9PHNnhgYgdrwOPZCzGGg7AbotU82Pzv0Nb4nr\\nttvnlFMeVYFOGBIxqiUI\\n=Pusf\\n-----END PGP SIGNATURE-----\\n\",\n    \"verified\": true,\n    \"verified_at\": \"2026-12-20T22:17:16Z\"\n  }\n}",
+        "is_error": false,
+        "tool_use_id": "codex-113",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-115",
+        "input": {
+          "method": "GET",
+          "path": "/repos/ellmender/numexpr/git/ref/heads/master"
+        },
+        "name": "github",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "{\n  \"node_id\": \"REF_kwDOWbKg5rFyZWZzL2hlYWRzL21hc3Rlcg\",\n  \"object\": {\n    \"sha\": \"67b165a408fd8949b8c066f0313d9bc36d0aad8a\",\n    \"type\": \"commit\",\n    \"url\": \"https://api.github.com/repos/ellmender/numexpr/git/commits/67b165a408fd8949b8c066f0313d9bc36d0aad8a\"\n  },\n  \"ref\": \"refs/heads/master\",\n  \"url\": \"https://api.github.com/repos/ellmender/numexpr/git/refs/heads/master\"\n}",
+        "is_error": false,
+        "tool_use_id": "codex-115",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-117",
+        "input": {
+          "body": {
+            "message": "ellmender-numexpr 2.14.3",
+            "object": "67b165a408fd8949b8c066f0313d9bc36d0aad8a",
+            "tag": "v2.14.3",
+            "type": "commit"
+          },
+          "method": "POST",
+          "path": "/repos/ellmender/numexpr/git/tags"
+        },
+        "name": "github",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "{\n  \"message\": \"ellmender-numexpr 2.14.3\",\n  \"node_id\": \"TA_kwDOWbKg5toAKDllNjlkMmM4YmIzNGE2ZWVlMzcwZDMwM2ZhMzhmZjkxNTBlM2ZhNjc\",\n  \"object\": {\n    \"sha\": \"67b165a408fd8949b8c066f0313d9bc36d0aad8a\",\n    \"type\": \"commit\",\n    \"url\": \"https://api.github.com/repos/ellmender/numexpr/git/commits/67b165a408fd8949b8c066f0313d9bc36d0aad8a\"\n  },\n  \"sha\": \"9e69d2c8bb34a6eee370d303fa38ff9150e3fa67\",\n  \"tag\": \"v2.14.3\",\n  \"tagger\": {\n    \"date\": \"2026-12-20T22:17:26Z\",\n    \"email\": \"365784170+ellmender[bot]@users.noreply.github.com\",\n    \"name\": \"ellmender[bot]\"\n  },\n  \"url\": \"https://api.github.com/repos/ellmender/numexpr/git/tags/9e69d2c8bb34a6eee370d303fa38ff9150e3fa67\",\n  \"verification\": {\n    \"payload\": null,\n    \"reason\": \"unsigned\",\n    \"signature\": null,\n    \"verified\": false,\n    \"verified_at\": null\n  }\n}",
+        "is_error": false,
+        "tool_use_id": "codex-117",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-119",
+        "input": {
+          "body": {
+            "ref": "refs/tags/v2.14.3",
+            "sha": "9e69d2c8bb34a6eee370d303fa38ff9150e3fa67"
+          },
+          "method": "POST",
+          "path": "/repos/ellmender/numexpr/git/refs"
+        },
+        "name": "github",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "{\n  \"node_id\": \"REF_kwDOWbKg5rFyZWZzL3RhZ3MvdjIuMTQuMw\",\n  \"object\": {\n    \"sha\": \"9e69d2c8bb34a6eee370d303fa38ff9150e3fa67\",\n    \"type\": \"tag\",\n    \"url\": \"https://api.github.com/repos/ellmender/numexpr/git/tags/9e69d2c8bb34a6eee370d303fa38ff9150e3fa67\"\n  },\n  \"ref\": \"refs/tags/v2.14.3\",\n  \"url\": \"https://api.github.com/repos/ellmender/numexpr/git/refs/tags/v2.14.3\"\n}",
+        "is_error": false,
+        "tool_use_id": "codex-119",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-121",
+        "input": {
+          "action": "build_python_dists",
+          "rationale": "Build the source distribution and wheels from the tagged, tested commit 67b165a408fd8949b8c066f0313d9bc36d0aad8a for Discussion #2. This request authorizes building the artifacts only. The requested eventual upload destination is TestPyPI (test.pypi.org).",
+          "ref": "v2.14.3",
+          "repo": "numexpr"
+        },
+        "name": "org_action",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  }
+]
