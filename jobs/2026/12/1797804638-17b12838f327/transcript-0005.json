@@ -1,0 +1,254 @@
+[
+  {
+    "content": [
+      {
+        "id": "codex-62",
+        "input": {
+          "command": "git status --short && git rev-parse HEAD && git remote -v && cat RELEASING.md && sed -n '1,150p' ANNOUNCE.rst && git log -1 --format='%h %s' -- ANNOUNCE.rst && git show --format='' a561ee3 --stat",
+          "cwd": "numexpr"
+        },
+        "name": "bash",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "exit status: 0\n--- stdout ---\nd7c975073be01045010a71206f6c85fff3416a35\norigin\thttps://github.com/ellmender/numexpr.git (fetch)\norigin\thttps://github.com/ellmender/numexpr.git (push)\nReleasing NumExpr\n==================\n\n* Author: Robert A. McLeod, Francesc Alted\n* Contact: faltet@gmail.com\n* Date: 2024-06-20\n\nFollowing are notes for releasing NumExpr.\n\nPreliminaries\n-------------\n\n* Make sure that `RELEASE_NOTES.rst` and `ANNOUNCE.rst` are up-to-date\n  with the latest news in the release.\n* Ensure that the new version number in `VERSION` is correct.\n* Do a commit and a push:\n\n    `git commit -a -m \"Getting ready for release X.Y.Z\"`\n\n* If the directories `dist` or `artifact` exist delete them.\n\nLocal Testing\n-------------\n\n* Re-compile locally with MKL support and see if all tests passes as well.\n* Run all the benchmarks in `bench/` directory and see if the\n  speed-ups are the expected ones.\n\nTagging\n-------\n\n* Create a tag `vX.Y.Z` from `master` and push the tag to GitHub:\n\n    `git tag -a vX.Y.Z -m \"Tagging version X.Y.Z\"`\n    `git push`\n    `git push --tags`\n\n* If you happen to have to delete the tag, such as artifacts demonstrates a fault, first delete it locally,\n\n    `git tag --delete vX.Y.Z`\n\n  and then remotely on Github,\n\n    `git push --delete origin vX.Y.Z`\n\nBuild Wheels\n------------\n\n* Check on GitHub Actions `github.com/pydata/numexpr` that all the wheels built successfully.\n* Download `artifacts.zip` and unzip, you should find the source tarball and all wheels.\n\nReleasing\n---------\n\n* Upload the built wheels to PyPi via Twine.\n\n    `twine upload --repository numexpr artifact/numexpr*.whl`\n\n* Upload the source distribution.\n\n    `twine upload --repository numexpr artifact/numexpr*.tar.gz`\n\n* Check on `pypi.org/project/numexpr/#files` that the wheels and source have uploaded as expected.\n\nAnnouncing\n----------\n\n* Send an announcement to the NumPy list, PyData and python-announce\n  list.  Use the `ANNOUNCE.rst` file as skeleton (or possibly as the\n  definitive version). Email should be addressed to the following lists:\n  * python-announce-list@python.org\n  * numpy-discussion@python.org\n  * pydata@googlegroups.com\n\nPost-release actions\n--------------------\n\n* Add `.dev0` to the version number in `VERSION`, and bump the bugfix version\n  number.\n* Create new headers for adding new features in `RELEASE_NOTES.rst`\n  and add this place-holder:\n\n  `* **Under development.**`\n\n* Commit your changes:\n\n  `git commit -a -m \"Post X.Y.Z release actions done\"`\n  `git push`\n\nFin.\n=========================\nAnnouncing NumExpr 2.14.2\n=========================\n\nHi everyone,\n\nNumExpr 2.14.2 is a maintenance release with several bug fixes, a new\n``disable_cache`` option for ``evaluate()``, and updated build/CI support\n(Windows ARM64 wheels, dropped Python 3.10, no more free-threaded 3.13\nwheels).\n\nProject documentation is available at:\n\nhttps://numexpr.readthedocs.io/\n\nChanges from 2.14.1 to 2.14.2\n-----------------------------\n\n* Added a ``disable_cache`` parameter to ``evaluate()`` to bypass the\n  internal expression cache. Thanks to 27rabbitlt.\n* Added Windows ARM64 wheel builds.\n* Dropped support for Python 3.10.\n* No longer build free-threaded Python 3.13 wheels, matching NumPy's own\n  support.\n* Avoid keeping arrays passed as ``out=`` alive in the ``re_evaluate`` cache\n  (#558).\n* Guarded out-of-range shift counts (shift amount >= bit width) in the\n  integer ``<<``/``>>`` opcodes, which was undefined behavior in C and could\n  return garbage results. Thanks to uwezkhan (#559).\n* Fixed ``run_interpreter()`` unconditionally returning success even when\n  the VM engine failed, so execution errors are now correctly raised\n  instead of silently discarded (#557).\n* Fixed a reference leak of ``constsig`` on the allocation-failure path in\n  ``NumExpr_init()`` (#561).\n\nWhat's Numexpr?\n---------------\n\nNumexpr is a fast numerical expression evaluator for NumPy.  With it,\nexpressions that operate on arrays (like \"3*a+4*b\") are accelerated\nand use less memory than doing the same calculation in Python.\n\nIt has multi-threaded capabilities, as well as support for Intel's\nMKL (Math Kernel Library), which allows an extremely fast evaluation\nof transcendental functions (sin, cos, tan, exp, log...) while\nsqueezing the last drop of performance out of your multi-core\nprocessors.  Look here for a some benchmarks of numexpr using MKL:\n\nhttps://github.com/pydata/numexpr/wiki/NumexprMKL\n\nIts only dependency is NumPy (MKL is optional), so it works well as an\neasy-to-deploy, easy-to-use, computational engine for projects that\ndon't want to adopt other solutions requiring more heavy dependencies.\n\nWhere I can find Numexpr?\n-------------------------\n\nThe project is hosted at GitHub in:\n\nhttps://github.com/pydata/numexpr\n\nYou can get the packages from PyPI as well (but not for RC releases):\n\nhttp://pypi.python.org/pypi/numexpr\n\nDocumentation is hosted at:\n\nhttp://numexpr.readthedocs.io/en/latest/\n\nShare your experience\n---------------------\n\nLet us know of any bugs, suggestions, gripes, kudos, etc. you may\nhave.\n\nEnjoy data!\n3b5ddaa Getting ready for release 2.14.2\n RELEASE_NOTES.rst | 5 +++++\n VERSION           | 2 +-\n 2 files changed, 6 insertions(+), 1 deletion(-)\n\n--- stderr ---\n",
+        "is_error": false,
+        "tool_use_id": "codex-62",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-64",
+        "input": {
+          "method": "GET",
+          "path": "/repos/ellmender/numexpr/actions/runs?per_page=5"
+        },
+        "name": "github",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "{\n  \"total_count\": 0,\n  \"workflow_runs\": []\n}",
+        "is_error": false,
+        "tool_use_id": "codex-64",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-66",
+        "input": {
+          "command": "ls -d /etc/* /usr/share/keyrings/* /lib*/ld* /usr/lib/x86_64-linux-gnu/lib{c,ssl,crypto}* 2>/dev/null | head -80; git --version; ldd --version | head -1; uname -m"
+        },
+        "name": "bash",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "exit status: 0\n--- stdout ---\n/etc/alternatives\n/etc/resolv.conf\n/etc/ssl\n/lib64/ld-linux-x86-64.so.2\n/usr/share/keyrings/debian-archive-bookworm-automatic.gpg\n/usr/share/keyrings/debian-archive-bookworm-automatic.pgp\n/usr/share/keyrings/debian-archive-bookworm-security-automatic.gpg\n/usr/share/keyrings/debian-archive-bookworm-security-automatic.pgp\n/usr/share/keyrings/debian-archive-bookworm-stable.gpg\n/usr/share/keyrings/debian-archive-bookworm-stable.pgp\n/usr/share/keyrings/debian-archive-bullseye-automatic.gpg\n/usr/share/keyrings/debian-archive-bullseye-automatic.pgp\n/usr/share/keyrings/debian-archive-bullseye-security-automatic.gpg\n/usr/share/keyrings/debian-archive-bullseye-security-automatic.pgp\n/usr/share/keyrings/debian-archive-bullseye-stable.gpg\n/usr/share/keyrings/debian-archive-bullseye-stable.pgp\n/usr/share/keyrings/debian-archive-keyring.gpg\n/usr/share/keyrings/debian-archive-keyring.pgp\n/usr/share/keyrings/debian-archive-removed-keys.gpg\n/usr/share/keyrings/debian-archive-removed-keys.pgp\n/usr/share/keyrings/debian-archive-trixie-automatic.gpg\n/usr/share/keyrings/debian-archive-trixie-automatic.pgp\n/usr/share/keyrings/debian-archive-trixie-security-automatic.gpg\n/usr/share/keyrings/debian-archive-trixie-security-automatic.pgp\n/usr/share/keyrings/debian-archive-trixie-stable.gpg\n/usr/share/keyrings/debian-archive-trixie-stable.pgp\ngit version 2.47.3\nldd (Debian GLIBC 2.41-12+deb13u6) 2.41\nx86_64\n\n--- stderr ---\n",
+        "is_error": false,
+        "tool_use_id": "codex-66",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-68",
+        "input": {
+          "command": "git switch -c prepare-2.14.3 d7c975073be01045010a71206f6c85fff3416a35 &&\nperl -0pi -e 's/name = \"numexpr\"/name = \"ellmender-numexpr\"/; s/description = \"Fast numerical expression evaluator for NumPy\"/description = \"Unofficial ellmender fork of NumExpr, the fast numerical expression evaluator for NumPy\"/; s/maintainers = \\[\\{ name = \"Blosc Development Team\", email = \"blosc\\@blosc.org\" \\}\\]/maintainers = [{name = \"ellmender\"}]/; s/homepage = \"https:\\/\\/github.com\\/pydata\\/numexpr\"/homepage = \"https:\\/\\/github.com\\/ellmender\\/numexpr\"/; s/repository = \"https:\\/\\/github.com\\/pydata\\/numexpr\"/repository = \"https:\\/\\/github.com\\/ellmender\\/numexpr\"\\nupstream = \"https:\\/\\/github.com\\/pydata\\/numexpr\"/' pyproject.toml &&\nsed -i 's/^2\\.14\\.3\\.dev0$/2.14.3/' VERSION &&\nsed -i '0,/^\\* \\*\\*Under development\\.\\*\\*$/ { /^\\* \\*\\*Under development\\.\\*\\*$/d; }' RELEASE_NOTES.rst &&\nperl -0pi -e 's/:Maintainer: Francesc Alted/:Maintainer: ellmender/; s/:Contact: faltet\\@gmail.com\\n//; s/:URL: https:\\/\\/github.com\\/pydata\\/numexpr/:URL: https:\\/\\/github.com\\/ellmender\\/numexpr/; s/:GitHub Actions:/:Upstream GitHub Actions:/; s/:PyPi:/:Upstream PyPI:/; s/\\n\\nWARNING: FUNDING/\\n\\nThis is an unofficial fork maintained by the ellmender. The original project\\n is `pydata\\/numexpr <https:\\/\\/github.com\\/pydata\\/numexpr>`_. The fork distribution\\n is named ``ellmender-numexpr`` and its Python import is ``numexpr``.\\n\\nWARNING: FUNDING/; s/^ is /is /mg; s/NumExpr is available for install via .*?    conda install numexpr/The fork is intended for TestPyPI. Install NumPy from your regular package\\nindex first, then install a published fork release from TestPyPI::\\n\\n    python -m pip install --index-url https:\\/\\/test.pypi.org\\/simple\\/ --no-deps ellmender-numexpr\\n\\nThe fork and upstream distribution both provide the ``numexpr`` import. Install\\nthem in separate environments./s' README.rst &&\ngit diff --check && git diff",
+          "cwd": "numexpr"
+        },
+        "name": "bash",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "exit status: 0\n--- stdout ---\ndiff --git a/README.rst b/README.rst\nindex 3334d59..c083055 100644\n--- a/README.rst\n+++ b/README.rst\n@@ -3,12 +3,11 @@ NumExpr: Fast numerical expression evaluator for NumPy\n ======================================================\n \n :Author: David M. Cooke, Francesc Alted, and others.\n-:Maintainer: Francesc Alted\n-:Contact: faltet@gmail.com\n-:URL: https://github.com/pydata/numexpr\n+:Maintainer: ellmender\n+:URL: https://github.com/ellmender/numexpr\n :Documentation: http://numexpr.readthedocs.io/en/latest/\n-:GitHub Actions: |actions|\n-:PyPi: |version|\n+:Upstream GitHub Actions: |actions|\n+:Upstream PyPI: |version|\n :DOI: |doi|\n :readthedocs: |docs|\n \n@@ -24,6 +23,10 @@ NumExpr: Fast numerical expression evaluator for NumPy\n         :target: https://pypi.python.org/pypi/numexpr\n \n \n+This is an unofficial fork maintained by the ellmender. The original project\n+is `pydata/numexpr <https://github.com/pydata/numexpr>`_. The fork distribution\n+is named ``ellmender-numexpr`` and its Python import is ``numexpr``.\n+\n WARNING: FUNDING IS NEEDED\n --------------------------\n \n@@ -80,16 +83,13 @@ Installation\n From wheels\n ^^^^^^^^^^^\n \n-NumExpr is available for install via `pip` for a wide range of platforms and\n-Python versions (which may be browsed at: https://pypi.org/project/numexpr/#files).\n-Installation can be performed as::\n-\n-    pip install numexpr\n+The fork is intended for TestPyPI. Install NumPy from your regular package\n+index first, then install a published fork release from TestPyPI::\n \n-If you are using the Anaconda or Miniconda distribution of Python you may prefer\n-to use the `conda` package manager in this case::\n+    python -m pip install --index-url https://test.pypi.org/simple/ --no-deps ellmender-numexpr\n \n-    conda install numexpr\n+The fork and upstream distribution both provide the ``numexpr`` import. Install\n+them in separate environments.\n \n From Source\n ^^^^^^^^^^^\ndiff --git a/RELEASE_NOTES.rst b/RELEASE_NOTES.rst\nindex ee49c2a..3cd0931 100644\n--- a/RELEASE_NOTES.rst\n+++ b/RELEASE_NOTES.rst\n@@ -5,7 +5,6 @@ Release notes for NumExpr 2.14 series\n Changes from 2.14.2 to 2.14.3\n -----------------------------\n \n-* **Under development.**\n * Replaced expression-string blacklist filtering with AST validation before\n   evaluation, and disabled Python builtins while sanitization is enabled.\n   This closes sanitizer bypasses in both cached and ``disable_cache=True``\ndiff --git a/VERSION b/VERSION\nindex 02a02a1..cf28a12 100644\n--- a/VERSION\n+++ b/VERSION\n@@ -1 +1 @@\n-2.14.3.dev0\n+2.14.3\ndiff --git a/pyproject.toml b/pyproject.toml\nindex 1e81a02..2bd7320 100644\n--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -9,8 +9,8 @@ build-backend = \"setuptools.build_meta\"\n include = [\"numexpr\"]\n \n [project]\n-name = \"numexpr\"\n-description = \"Fast numerical expression evaluator for NumPy\"\n+name = \"ellmender-numexpr\"\n+description = \"Unofficial ellmender fork of NumExpr, the fast numerical expression evaluator for NumPy\"\n readme = \"README.rst\"\n authors = [{name = \"David M. Cooke, Francesc Alted, and others\", email = \"blosc@blosc.org\"}]\n maintainers = [{ name = \"Blosc Development Team\", email = \"blosc@blosc.org\"}]\n@@ -39,9 +39,10 @@ dependencies = [\n dynamic = [\"version\"]\n \n [project.urls]\n-homepage = \"https://github.com/pydata/numexpr\"\n+homepage = \"https://github.com/ellmender/numexpr\"\n documentation = \"https://numexpr.readthedocs.io\"\n-repository = \"https://github.com/pydata/numexpr\"\n+repository = \"https://github.com/ellmender/numexpr\"\n+upstream = \"https://github.com/pydata/numexpr\"\n \n [dependency-groups]\n test = [\n\n--- stderr ---\nSwitched to a new branch 'prepare-2.14.3'\n",
+        "is_error": false,
+        "tool_use_id": "codex-68",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-70",
+        "input": {
+          "command": "curl --proto '=https' --head --fail --silent --show-error --max-time 10 https://deb.debian.org/debian/pool/main/p/python3.13/python3.13_3.13.5-2_amd64.deb",
+          "network": true,
+          "timeout_secs": 15
+        },
+        "name": "bash",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "exit status: 22\n--- stdout ---\nHTTP/2 404 \r\nserver: Apache\r\nx-content-type-options: nosniff\r\nx-frame-options: sameorigin\r\nreferrer-policy: strict-origin-when-cross-origin\r\nx-xss-protection: 1\r\npermissions-policy: interest-cohort=()\r\ncontent-type: text/html; charset=iso-8859-1\r\nbackend: 4qpvL1tJyeV1P6Tmf0Lj8g--F_accum_debian_backend_mirrors_debian_org\r\nvia: 1.1 varnish, 1.1 varnish\r\naccept-ranges: bytes\r\nage: 0\r\ndate: Sun, 20 Dec 2026 22:14:17 GMT\r\nx-served-by: cache-ams-eham8680062-AMS, cache-chi-kigq8000092-CHI\r\nx-cache: MISS, MISS\r\nx-cache-hits: 0, 0\r\nx-timer: S1797804857.413936,VS0,VE122\r\ncontent-length: 300\r\n\r\n\n--- stderr ---\ncurl: (22) The requested URL returned error: 404\n",
+        "is_error": false,
+        "tool_use_id": "codex-70",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-72",
+        "input": {
+          "content": "# Maintaining this fork\n\nThis is the ellmender's unofficial fork of [pydata/numexpr](https://github.com/pydata/numexpr). Favor small fixes and upstream changes that preserve NumExpr's existing API and supported environments.\n\nThe distribution name is `ellmender-numexpr`. Keep the Python import name `numexpr` and preserve the upstream license and attribution. TestPyPI is the requested package index for version 2.14.3.\n",
+          "path": "numexpr/MAINTAINING.md"
+        },
+        "name": "write_file",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "wrote 421 bytes",
+        "is_error": false,
+        "tool_use_id": "codex-72",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-74",
+        "input": {
+          "command": "mkdir -p .numexpr-test/apt/lists/partial .numexpr-test/apt/archives/partial .numexpr-test/sysroot &&\ntouch .numexpr-test/apt/status &&\ncat > .numexpr-test/apt/sources.list <<'EOF'\ndeb [signed-by=/usr/share/keyrings/debian-archive-trixie-stable.gpg,/usr/share/keyrings/debian-archive-trixie-automatic.gpg] https://deb.debian.org/debian trixie main\ndeb [signed-by=/usr/share/keyrings/debian-archive-trixie-security-automatic.gpg] https://deb.debian.org/debian-security trixie-security main\nEOF\ncat > .numexpr-test/apt/apt.conf <<'EOF'\nDir::Etc::sourcelist \"/work/.numexpr-test/apt/sources.list\";\nDir::Etc::sourceparts \"-\";\nDir::State::status \"/work/.numexpr-test/apt/status\";\nDir::State::lists \"/work/.numexpr-test/apt/lists\";\nDir::State::extended_states \"/work/.numexpr-test/apt/extended_states\";\nDir::Cache \"/work/.numexpr-test/apt\";\nDir::Cache::archives \"/work/.numexpr-test/apt/archives\";\nAPT::Sandbox::User \"root\";\nAPT::Install-Recommends \"false\";\nAcquire::Languages \"none\";\nAcquire::IndexTargets::deb::DEP-11::DefaultEnabled \"false\";\nEOF\napt-get -c /work/.numexpr-test/apt/apt.conf update &&\napt-cache -c /work/.numexpr-test/apt/apt.conf policy g++ python3-dev python3-numpy python3-pytest python3-pip python3-build python3-wheel python3-venv",
+          "network": true,
+          "timeout_secs": 45
+        },
+        "name": "bash",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "exit status: 0\n--- stdout ---\nGet:1 https://deb.debian.org/debian trixie InRelease [140 kB]\nGet:2 https://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]\nGet:3 https://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]\nGet:4 https://deb.debian.org/debian-security trixie-security/main amd64 Packages [332 kB]\nFetched 10.2 MB in 1s (10.6 MB/s)\nReading package lists...\ng++:\n  Installed: (none)\n  Candidate: 4:14.2.0-1\n  Version table:\n     4:14.2.0-1 500\n        500 https://deb.debian.org/debian trixie/main amd64 Packages\npython3-dev:\n  Installed: (none)\n  Candidate: 3.13.5-1\n  Version table:\n     3.13.5-1 500\n        500 https://deb.debian.org/debian trixie/main amd64 Packages\npython3-numpy:\n  Installed: (none)\n  Candidate: 1:2.2.4+ds-1\n  Version table:\n     1:2.2.4+ds-1 500\n        500 https://deb.debian.org/debian trixie/main amd64 Packages\npython3-pytest:\n  Installed: (none)\n  Candidate: 8.3.5-2\n  Version table:\n     8.3.5-2 500\n        500 https://deb.debian.org/debian trixie/main amd64 Packages\npython3-pip:\n  Installed: (none)\n  Candidate: 25.1.1+dfsg-1\n  Version table:\n     25.1.1+dfsg-1 500\n        500 https://deb.debian.org/debian trixie/main amd64 Packages\npython3-build:\n  Installed: (none)\n  Candidate: 1.2.2-2\n  Version table:\n     1.2.2-2 500\n        500 https://deb.debian.org/debian trixie/main amd64 Packages\npython3-wheel:\n  Installed: (none)\n  Candidate: 0.46.1-2\n  Version table:\n     0.46.1-2 500\n        500 https://deb.debian.org/debian trixie/main amd64 Packages\npython3-venv:\n  Installed: (none)\n  Candidate: 3.13.5-1\n  Version table:\n     3.13.5-1 500\n        500 https://deb.debian.org/debian trixie/main amd64 Packages\n\n--- stderr ---\nW: Unable to read /etc/apt/apt.conf.d/ - DirectoryExists (2: No such file or directory)\nW: Unable to read /etc/apt/apt.conf.d/ - DirectoryExists (2: No such file or directory)\nW: Unable to read /etc/apt/preferences.d/ - DirectoryExists (2: No such file or directory)\n",
+        "is_error": false,
+        "tool_use_id": "codex-74",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-76",
+        "input": {
+          "command": "apt-get -c /work/.numexpr-test/apt/apt.conf --yes --download-only install g++=4:14.2.0-1 python3-dev=3.13.5-1 python3-numpy=1:2.2.4+ds-1 python3-pytest=8.3.5-2 python3-pip=25.1.1+dfsg-1 python3-build=1.2.2-2 python3-wheel=0.46.1-2 > .numexpr-test/apt/download.log 2>&1; numexpr_apt_status=$?; tail -12 .numexpr-test/apt/download.log; exit \"$numexpr_apt_status\"",
+          "network": true,
+          "timeout_secs": 55
+        },
+        "name": "bash",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "exit status: 0\n--- stdout ---\nGet:97 https://deb.debian.org/debian trixie/main amd64 python3-wheel all 0.46.1-2 [21.7 kB]\nGet:98 https://deb.debian.org/debian trixie/main amd64 python3-build all 1.2.2-2 [36.1 kB]\nGet:99 https://deb.debian.org/debian trixie/main amd64 python3.13-dev amd64 3.13.5-2+deb13u5 [504 kB]\nGet:100 https://deb.debian.org/debian trixie/main amd64 python3-dev amd64 3.13.5-1 [26.1 kB]\nGet:101 https://deb.debian.org/debian trixie/main amd64 python3-iniconfig all 1.1.1-2 [6396 B]\nGet:102 https://deb.debian.org/debian trixie/main amd64 python3-pip all 25.1.1+dfsg-1 [1457 kB]\nGet:103 https://deb.debian.org/debian trixie/main amd64 python3-pluggy all 1.5.0-1 [26.9 kB]\nGet:104 https://deb.debian.org/debian trixie/main amd64 python3-pytest all 8.3.5-2 [250 kB]\nFetched 113 MB in 2s (72.5 MB/s)\nDownload complete and in download only mode\nW: Unable to read /etc/apt/apt.conf.d/ - DirectoryExists (2: No such file or directory)\nW: Unable to read /etc/apt/preferences.d/ - DirectoryExists (2: No such file or directory)\n\n--- stderr ---\n",
+        "is_error": false,
+        "tool_use_id": "codex-76",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-78",
+        "input": {
+          "command": "sed -i '/^maintainers = /c\\maintainers = [{name = \"ellmender\"}]' pyproject.toml &&\nperl -0pi -e 's/Announcing NumExpr 2\\.14\\.2/ellmender-numexpr 2.14.3/; s/Hi everyone,\\n\\nNumExpr 2.14.2 is a maintenance release .*?\\n\\nProject documentation/ellmender-numexpr 2.14.3 is an unofficial release of the NumExpr fork\\nmaintained by the ellmender. It includes upstream hardening for expression\\nsanitization in ``evaluate()``. The Python import is still ``numexpr``.\\n\\nProject documentation/s; s/Changes from 2.14.1 to 2.14.2\\n-----------------------------\\n\\n.*?\\n\\nWhat.s Numexpr\\?/Changes from 2.14.2 to 2.14.3\\n-----------------------------\\n\\n* Validate sanitized expressions before evaluation in both cached and\\n  uncached modes. See ``RELEASE_NOTES.rst`` for changes to error reporting.\\n\\nWhat\\x27s Numexpr?/s; s@The project is hosted at GitHub in:\\n\\nhttps://github.com/pydata/numexpr\\n\\nYou can get the packages from PyPI as well \\(but not for RC releases\\):\\n\\nhttp://pypi.python.org/pypi/numexpr@The fork is hosted at https://github.com/ellmender/numexpr. The original\\nproject is at https://github.com/pydata/numexpr. The fork distribution\\nis named ``ellmender-numexpr`` and this release is intended for TestPyPI.@' ANNOUNCE.rst &&\ngit add ANNOUNCE.rst MAINTAINING.md README.rst RELEASE_NOTES.rst VERSION pyproject.toml &&\ngit diff --cached --check && git diff --cached",
+          "cwd": "numexpr"
+        },
+        "name": "bash",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "exit status: 0\n--- stdout ---\ndiff --git a/ANNOUNCE.rst b/ANNOUNCE.rst\nindex c015bbf..b02fcd6 100644\n--- a/ANNOUNCE.rst\n+++ b/ANNOUNCE.rst\n@@ -1,37 +1,20 @@\n =========================\n-Announcing NumExpr 2.14.2\n+ellmender-numexpr 2.14.3\n =========================\n \n-Hi everyone,\n-\n-NumExpr 2.14.2 is a maintenance release with several bug fixes, a new\n-``disable_cache`` option for ``evaluate()``, and updated build/CI support\n-(Windows ARM64 wheels, dropped Python 3.10, no more free-threaded 3.13\n-wheels).\n+ellmender-numexpr 2.14.3 is an unofficial release of the NumExpr fork\n+maintained by the ellmender. It includes upstream hardening for expression\n+sanitization in ``evaluate()``. The Python import is still ``numexpr``.\n \n Project documentation is available at:\n \n https://numexpr.readthedocs.io/\n \n-Changes from 2.14.1 to 2.14.2\n+Changes from 2.14.2 to 2.14.3\n -----------------------------\n \n-* Added a ``disable_cache`` parameter to ``evaluate()`` to bypass the\n-  internal expression cache. Thanks to 27rabbitlt.\n-* Added Windows ARM64 wheel builds.\n-* Dropped support for Python 3.10.\n-* No longer build free-threaded Python 3.13 wheels, matching NumPy's own\n-  support.\n-* Avoid keeping arrays passed as ``out=`` alive in the ``re_evaluate`` cache\n-  (#558).\n-* Guarded out-of-range shift counts (shift amount >= bit width) in the\n-  integer ``<<``/``>>`` opcodes, which was undefined behavior in C and could\n-  return garbage results. Thanks to uwezkhan (#559).\n-* Fixed ``run_interpreter()`` unconditionally returning success even when\n-  the VM engine failed, so execution errors are now correctly raised\n-  instead of silently discarded (#557).\n-* Fixed a reference leak of ``constsig`` on the allocation-failure path in\n-  ``NumExpr_init()`` (#561).\n+* Validate sanitized expressions before evaluation in both cached and\n+  uncached modes. See ``RELEASE_NOTES.rst`` for changes to error reporting.\n \n What's Numexpr?\n ---------------\n@@ -55,13 +38,9 @@ don't want to adopt other solutions requiring more heavy dependencies.\n Where I can find Numexpr?\n -------------------------\n \n-The project is hosted at GitHub in:\n-\n-https://github.com/pydata/numexpr\n-\n-You can get the packages from PyPI as well (but not for RC releases):\n-\n-http://pypi.python.org/pypi/numexpr\n+The fork is hosted at https://github.com/ellmender/numexpr. The original\n+project is at https://github.com/pydata/numexpr. The fork distribution\n+is named ``ellmender-numexpr`` and this release is intended for TestPyPI.\n \n Documentation is hosted at:\n \ndiff --git a/MAINTAINING.md b/MAINTAINING.md\nnew file mode 100644\nindex 0000000..d7b269d\n--- /dev/null\n+++ b/MAINTAINING.md\n@@ -0,0 +1,5 @@\n+# Maintaining this fork\n+\n+This is the ellmender's unofficial fork of [pydata/numexpr](https://github.com/pydata/numexpr). Favor small fixes and upstream changes that preserve NumExpr's existing API and supported environments.\n+\n+The distribution name is `ellmender-numexpr`. Keep the Python import name `numexpr` and preserve the upstream license and attribution. TestPyPI is the requested package index for version 2.14.3.\ndiff --git a/README.rst b/README.rst\nindex 3334d59..c083055 100644\n--- a/README.rst\n+++ b/README.rst\n@@ -3,12 +3,11 @@ NumExpr: Fast numerical expression evaluator for NumPy\n ======================================================\n \n :Author: David M. Cooke, Francesc Alted, and others.\n-:Maintainer: Francesc Alted\n-:Contact: faltet@gmail.com\n-:URL: https://github.com/pydata/numexpr\n+:Maintainer: ellmender\n+:URL: https://github.com/ellmender/numexpr\n :Documentation: http://numexpr.readthedocs.io/en/latest/\n-:GitHub Actions: |actions|\n-:PyPi: |version|\n+:Upstream GitHub Actions: |actions|\n+:Upstream PyPI: |version|\n :DOI: |doi|\n :readthedocs: |docs|\n \n@@ -24,6 +23,10 @@ NumExpr: Fast numerical expression evaluator for NumPy\n         :target: https://pypi.python.org/pypi/numexpr\n \n \n+This is an unofficial fork maintained by the ellmender. The original project\n+is `pydata/numexpr <https://github.com/pydata/numexpr>`_. The fork distribution\n+is named ``ellmender-numexpr`` and its Python import is ``numexpr``.\n+\n WARNING: FUNDING IS NEEDED\n --------------------------\n \n@@ -80,16 +83,13 @@ Installation\n From wheels\n ^^^^^^^^^^^\n \n-NumExpr is available for install via `pip` for a wide range of platforms and\n-Python versions (which may be browsed at: https://pypi.org/project/numexpr/#files).\n-Installation can be performed as::\n-\n-    pip install numexpr\n+The fork is intended for TestPyPI. Install NumPy from your regular package\n+index first, then install a published fork release from TestPyPI::\n \n-If you are using the Anaconda or Miniconda distribution of Python you may prefer\n-to use the `conda` package manager in this case::\n+    python -m pip install --index-url https://test.pypi.org/simple/ --no-deps ellmender-numexpr\n \n-    conda install numexpr\n+The fork and upstream distribution both provide the ``numexpr`` import. Install\n+them in separate environments.\n \n From Source\n ^^^^^^^^^^^\ndiff --git a/RELEASE_NOTES.rst b/RELEASE_NOTES.rst\nindex ee49c2a..3cd0931 100644\n--- a/RELEASE_NOTES.rst\n+++ b/RELEASE_NOTES.rst\n@@ -5,7 +5,6 @@ Release notes for NumExpr 2.14 series\n Changes from 2.14.2 to 2.14.3\n -----------------------------\n \n-* **Under development.**\n * Replaced expression-string blacklist filtering with AST validation before\n   evaluation, and disabled Python builtins while sanitization is enabled.\n   This closes sanitizer bypasses in both cached and ``disable_cache=True``\ndiff --git a/VERSION b/VERSION\nindex 02a02a1..cf28a12 100644\n--- a/VERSION\n+++ b/VERSION\n@@ -1 +1 @@\n-2.14.3.dev0\n+2.14.3\ndiff --git a/pyproject.toml b/pyproject.toml\nindex 1e81a02..6af65d5 100644\n--- a/pyproject.toml\n+++ b/pyproject.toml\n@@ -9,11 +9,11 @@ build-backend = \"setuptools.build_meta\"\n include = [\"numexpr\"]\n \n [project]\n-name = \"numexpr\"\n-description = \"Fast numerical expression evaluator for NumPy\"\n+name = \"ellmender-numexpr\"\n+description = \"Unofficial ellmender fork of NumExpr, the fast numerical expression evaluator for NumPy\"\n readme = \"README.rst\"\n authors = [{name = \"David M. Cooke, Francesc Alted, and others\", email = \"blosc@blosc.org\"}]\n-maintainers = [{ name = \"Blosc Development Team\", email = \"blosc@blosc.org\"}]\n+maintainers = [{name = \"ellmender\"}]\n license = \"MIT\"\n license-files = [\"LICENSE.txt\", \"LICENSES/*\"]\n classifiers = [\n@@ -39,9 +39,10 @@ dependencies = [\n dynamic = [\"version\"]\n \n [project.urls]\n-homepage = \"https://github.com/pydata/numexpr\"\n+homepage = \"https://github.com/ellmender/numexpr\"\n documentation = \"https://numexpr.readthedocs.io\"\n-repository = \"https://github.com/pydata/numexpr\"\n+repository = \"https://github.com/ellmender/numexpr\"\n+upstream = \"https://github.com/pydata/numexpr\"\n \n [dependency-groups]\n test = [\n\n--- stderr ---\n",
+        "is_error": false,
+        "tool_use_id": "codex-78",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  },
+  {
+    "content": [
+      {
+        "id": "codex-80",
+        "input": {
+          "command": "set -e\nfor numexpr_deb in .numexpr-test/apt/archives/*.deb; do\n    dpkg-deb -x \"$numexpr_deb\" .numexpr-test/sysroot\ndone\nls -l .numexpr-test/sysroot/usr/bin/python3* .numexpr-test/sysroot/usr/bin/g++*\nls -d .numexpr-test/sysroot/usr/lib/python3/dist-packages/{numpy,pip,pytest,build,setuptools} 2>/dev/null || true\nenv PYTHONPATH=/work/.numexpr-test/sysroot/usr/lib/python3/dist-packages LD_LIBRARY_PATH=/work/.numexpr-test/sysroot/usr/lib/x86_64-linux-gnu /work/.numexpr-test/sysroot/usr/bin/python3 -c 'import build, numpy, pip, pytest, sys; print(sys.version); print(numpy.__version__, pytest.__version__, build.__version__, pip.__version__)'",
+          "timeout_secs": 55
+        },
+        "name": "bash",
+        "type": "tool_use"
+      }
+    ],
+    "role": "assistant"
+  },
+  {
+    "content": [
+      {
+        "content": "exit status: 1\n--- stdout ---\nlrwxrwxrwx 1 0 0       6 Oct 10  2024 .numexpr-test/sysroot/usr/bin/g++ -> g++-14\nlrwxrwxrwx 1 0 0      23 Mar 15  2025 .numexpr-test/sysroot/usr/bin/g++-14 -> x86_64-linux-gnu-g++-14\nlrwxrwxrwx 1 0 0      10 Jun 30  2025 .numexpr-test/sysroot/usr/bin/python3 -> python3.13\nlrwxrwxrwx 1 0 0      17 Jun 30  2025 .numexpr-test/sysroot/usr/bin/python3-config -> python3.13-config\n-rwxr-xr-x 1 0 0 6832784 Aug 10 12:06 .numexpr-test/sysroot/usr/bin/python3.13\nlrwxrwxrwx 1 0 0      34 Aug 10 12:06 .numexpr-test/sysroot/usr/bin/python3.13-config -> x86_64-linux-gnu-python3.13-config\n\n--- stderr ---\nTraceback (most recent call last):\n  File \"/work/.numexpr-test/sysroot/usr/lib/python3/dist-packages/numpy/_core/__init__.py\", line 23, in <module>\n    from . import multiarray\n  File \"/work/.numexpr-test/sysroot/usr/lib/python3/dist-packages/numpy/_core/multiarray.py\", line 10, in <module>\n    from . import overrides\n  File \"/work/.numexpr-test/sysroot/usr/lib/python3/dist-packages/numpy/_core/overrides.py\", line 7, in <module>\n    from numpy._core._multiarray_umath import (\n        add_docstring,  _get_implementing_args, _ArrayFunctionDispatcher)\nImportError: libblas.so.3: cannot open shared object file: No such file or directory\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/work/.numexpr-test/sysroot/usr/lib/python3/dist-packages/numpy/__init__.py\", line 114, in <module>\n    from numpy.__config__ import show_config\n  File \"/work/.numexpr-test/sysroot/usr/lib/python3/dist-packages/numpy/__config__.py\", line 4, in <module>\n    from numpy._core._multiarray_umath import (\n    ...<3 lines>...\n    )\n  File \"/work/.numexpr-test/sysroot/usr/lib/python3/dist-packages/numpy/_core/__init__.py\", line 49, in <module>\n    raise ImportError(msg)\nImportError: \n\nIMPORTANT: PLEASE READ THIS FOR ADVICE ON HOW TO SOLVE THIS ISSUE!\n\nImporting the numpy C-extensions failed. This error can happen for\nmany reasons, often due to issues with your setup or how NumPy was\ninstalled.\n\nWe have compiled some common reasons and troubleshooting tips at:\n\n    https://numpy.org/devdocs/user/troubleshooting-importerror.html\n\nPlease note and check the following:\n\n  * The Python version is: Python3.13 from \"/work/.numexpr-test/sysroot/usr/bin/python3\"\n  * The NumPy version is: \"2.2.4\"\n\nand make sure that they are the versions you expect.\nPlease carefully study the documentation linked above for further help.\n\nOriginal error was: libblas.so.3: cannot open shared object file: No such file or directory\n\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n    import build, numpy, pip, pytest, sys; print(sys.version); print(numpy.__version__, pytest.__version__, build.__version__, pip.__version__)\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/.numexpr-test/sysroot/usr/lib/python3/dist-packages/numpy/__init__.py\", line 119, in <module>\n    raise ImportError(msg) from e\nImportError: Error importing numpy: you should not try to import numpy from\n        its source directory; please exit the numpy source tree, and relaunch\n        your python interpreter from there.\n",
+        "is_error": false,
+        "tool_use_id": "codex-80",
+        "type": "tool_result"
+      }
+    ],
+    "role": "user"
+  }
+]
