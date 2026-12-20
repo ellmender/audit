@@ -1,0 +1,9 @@
+{
+  "grant_id": "505aad8f78a20afb6948196a10867b10",
+  "beneficiary": "felixhuttmann",
+  "spent_llm_usd": 0.0,
+  "compute_seconds": 0,
+  "jobs": [
+    "1797789310-ed00d67a8228"
+  ]
+}
