@@ -1,8 +1,8 @@
 {
   "grant_id": "5ad8eb863b3bf7d8f7a7590a91a8a0f0",
   "beneficiary": "felixhuttmann",
-  "spent_llm_usd": 1.77609454,
-  "compute_seconds": 1576,
+  "spent_llm_usd": 2.0142102200000003,
+  "compute_seconds": 1777,
   "jobs": [
     "1797804638-17b12838f327",
     "1798158893-97b5fb484843",
