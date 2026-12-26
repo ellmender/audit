@@ -4,8 +4,8 @@
     "felixhuttmann"
   ],
   "spent_llm_usd": 2.1980734600000003,
-  "spent_compute_usd": 0.00015110299583333335,
-  "compute_seconds": 1996,
+  "spent_compute_usd": 0.0003022059916666667,
+  "compute_seconds": 1999,
   "jobs": [
     "1797804638-17b12838f327",
     "1798158893-97b5fb484843",
