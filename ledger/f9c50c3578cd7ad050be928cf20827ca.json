@@ -3,9 +3,9 @@
   "beneficiaries": [
     "felixhuttmann"
   ],
-  "spent_llm_usd": 0.0,
-  "spent_compute_usd": 0.0,
-  "compute_seconds": 0,
+  "spent_llm_usd": 0.09417452,
+  "spent_compute_usd": 0.00871438761111111,
+  "compute_seconds": 124,
   "jobs": [
     "1798404707-5c29daf9c708"
   ]
