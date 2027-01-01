@@ -7,9 +7,11 @@
   "spent_compute_usd": 0.00809740046388889,
   "compute_seconds": 214,
   "jobs": [
-    "1798835616-1c80c03554e9"
+    "1798835616-1c80c03554e9",
+    "1798841079-dde8ca24afb1"
   ],
   "job_dirs": [
-    "jobs/2027/01/01/20-33Z/felixhuttmann/hello-world/issue-6-comment-8290240837"
+    "jobs/2027/01/01/20-33Z/felixhuttmann/hello-world/issue-6-comment-8290240837",
+    "jobs/2027/01/01/22-04Z/felixhuttmann/proposals/discussion-4"
   ]
 }
