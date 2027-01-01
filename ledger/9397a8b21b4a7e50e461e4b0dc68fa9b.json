@@ -1,0 +1,15 @@
+{
+  "grant_id": "9397a8b21b4a7e50e461e4b0dc68fa9b",
+  "beneficiaries": [
+    "felixhuttmann"
+  ],
+  "spent_llm_usd": 0.0,
+  "spent_compute_usd": 0.0,
+  "compute_seconds": 0,
+  "jobs": [
+    "1798835616-1c80c03554e9"
+  ],
+  "job_dirs": [
+    "jobs/2027/01/01/20-33Z/felixhuttmann/hello-world/issue-6-comment-8290240837"
+  ]
+}
